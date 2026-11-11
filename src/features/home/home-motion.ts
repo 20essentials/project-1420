@@ -31,13 +31,13 @@ export const initHomeMotion = () => {
   const closeMenu = () => {
     menu.classList.remove('is-open');
     menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.setAttribute('aria-label', 'Abrir menú');
+    menuToggle.setAttribute('aria-label', 'Open menu');
   };
 
   menuToggle.addEventListener('click', () => {
     const isOpen = menu.classList.toggle('is-open');
     menuToggle.setAttribute('aria-expanded', String(isOpen));
-    menuToggle.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
+    menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
   });
 
   menu.querySelectorAll<HTMLAnchorElement>('a').forEach(link => {

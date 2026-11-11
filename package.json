@@ -6,6 +6,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "check": "astro check",
+    "test:e2e": "playwright test",
     "preview": "astro preview",
     "astro": "astro",
     "deploy": "pnpm build && pnpm gh-pages -d dist/"
@@ -24,6 +25,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@playwright/test": "1.65.0",
     "@types/three": "0.187.0",
     "gh-pages": "6.3.0",
     "typescript": "5.9.3"
