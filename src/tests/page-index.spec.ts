@@ -1,14 +1,12 @@
 import { expect, test } from '@playwright/test';
 
-test('desktop page index remains clickable while scrolling', async ({ page }) => {
+test('desktop page directory links to other pages', async ({ page }) => {
   await page.goto('/');
 
   const pageIndex = page.getByRole('navigation', { name: 'Site pages' });
   const colorParticlesLink = pageIndex.getByRole('link', { name: 'Color Particles' });
 
-  await page.evaluate(() => {
-    window.scrollTo({ top: document.documentElement.scrollHeight * 0.55, behavior: 'instant' });
-  });
+  await colorParticlesLink.scrollIntoViewIfNeeded();
   await expect(colorParticlesLink).toBeInViewport();
   await colorParticlesLink.click();
 
@@ -16,21 +14,22 @@ test('desktop page index remains clickable while scrolling', async ({ page }) =>
   await expect(page.locator('.color-particles')).toBeVisible();
 });
 
-test('mobile page index remains clickable while scrolling', async ({ page }) => {
+test('mobile page directory links to other pages', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
 
   const pageIndex = page.getByRole('navigation', { name: 'Site pages' });
   const scrollMorphLink = pageIndex.getByRole('link', { name: 'Scroll Morph' });
 
-  await page.evaluate(() => {
-    window.scrollTo({ top: document.documentElement.scrollHeight * 0.55, behavior: 'instant' });
-  });
+  await scrollMorphLink.scrollIntoViewIfNeeded();
   await expect(scrollMorphLink).toBeInViewport();
   await scrollMorphLink.click();
 
   await expect(page).toHaveURL(/\/scroll-morph\/?$/);
   await expect(page.locator('.scroll-morph')).toBeVisible();
+  const documentHeight = await page.evaluate(() => document.documentElement.scrollHeight);
+  const viewportHeight = await page.evaluate(() => window.innerHeight);
+  expect(documentHeight).toBeGreaterThan(viewportHeight);
 });
 
 test('mobile menu uses English accessible labels', async ({ page }) => {

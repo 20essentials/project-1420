@@ -1,0 +1,59 @@
+---
+import { baseUrl } from '@/shared/base-url';
+
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const pages = Object.keys(import.meta.glob('/src/pages/**/*.astro'))
+  .map(filePath => {
+    const relativePath = filePath.replace(/^\/src\/pages/, '');
+    const route = relativePath.replace(/\/index\.astro$/, '').replace(/\.astro$/, '') || '/';
+    const href = baseUrl(route === '/' ? '/' : `${route}/`);
+    const hrefPath = new URL(href).pathname.replace(/\/+$/, '') || '/';
+    const label =
+      route === '/'
+        ? 'Home'
+        : route
+            .split('/')
+            .filter(Boolean)
+            .map(segment =>
+              segment
+                .replace(/^\[(?:\.\.\.)?|\]$/g, '')
+                .split('-')
+                .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+                .join(' ')
+            )
+            .join(' / ');
+
+    return { href, hrefPath, isHome: route === '/', label };
+  })
+  .sort((first, second) => {
+    if (first.hrefPath === second.hrefPath) return 0;
+    if (first.isHome !== second.isHome) return first.isHome ? -1 : 1;
+
+    return first.label.localeCompare(second.label, 'en');
+  });
+---
+
+<section class="page-directory" aria-labelledby="page-directory-title">
+  <h2 id="page-directory-title">Explore the pages</h2>
+  <nav aria-label="Site pages">
+    <ul class="page-directory__list">
+      {
+        pages.map(page => (
+          <li>
+            <a href={page.href} aria-current={page.hrefPath === currentPath ? 'page' : undefined}>
+              <span>{page.label}</span>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 20 20"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M4.25 10h11.5m-4.5-4.5 4.5 4.5-4.5 4.5" stroke="currentColor" />
+              </svg>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</section>

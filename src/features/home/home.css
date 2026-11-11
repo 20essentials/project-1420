@@ -96,46 +96,62 @@
   display: none;
 }
 
-.page-index {
-  position: fixed;
-  z-index: 4;
-  right: max(4.5vw, calc((100vw - 1440px) / 2));
-  bottom: 22px;
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding: 11px 14px;
-  border: 1px solid var(--color-line);
-  background: rgba(8, 9, 9, 0.94);
-  color: var(--color-muted);
-  font-size: 0.64rem;
+.page-directory {
+  width: min(100% - 9vw, 1440px);
+  margin-inline: auto;
+  padding-block: 112px 128px;
+  border-top: 1px solid var(--color-line);
 }
 
-.page-index__list {
-  display: flex;
-  align-items: center;
-  gap: clamp(10px, 1.5vw, 22px);
+.page-directory h2 {
   margin: 0;
+  font-size: clamp(2.4rem, 5vw, 4.25rem);
+  font-weight: 550;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.page-directory__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  column-gap: 28px;
+  margin: 48px 0 0;
   padding: 0;
   list-style: none;
 }
 
-.page-index__list a {
-  transition: color 180ms ease;
+.page-directory__list a {
+  display: flex;
+  min-height: 92px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-muted);
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  transition:
+    color 180ms ease,
+    transform 180ms ease;
 }
 
-.page-index__list a:hover,
-.page-index__list a[aria-current='page'] {
+.page-directory__list a:hover {
+  transform: translateX(4px);
   color: var(--color-ink);
 }
 
-.page-index__list a[aria-current='page'] {
+.page-directory__list a[aria-current='page'] {
   color: var(--color-accent);
 }
 
-.page-index__list a:focus-visible {
+.page-directory__list a:focus-visible {
   outline: 1px solid var(--color-accent);
-  outline-offset: 4px;
+  outline-offset: 5px;
+}
+
+.page-directory__list svg {
+  width: 18px;
+  flex: 0 0 auto;
+  color: var(--color-accent);
 }
 
 .hero-section {
@@ -906,20 +922,18 @@ html[data-motion-ready='true'] .site-shell [data-reveal].is-visible {
     cursor: pointer;
   }
 
-  .page-index {
-    right: 12px;
-    bottom: 12px;
-    left: 12px;
-    justify-content: center;
-    gap: 14px;
-    padding: 11px 12px;
-    font-size: 0.6rem;
+  .page-directory {
+    width: calc(100% - 40px);
+    padding-block: 84px 96px;
   }
 
-  .page-index__list {
-    width: 100%;
-    justify-content: space-between;
-    gap: 8px;
+  .page-directory__list {
+    grid-template-columns: 1fr;
+    margin-top: 36px;
+  }
+
+  .page-directory__list a {
+    min-height: 72px;
   }
 
   .menu-toggle span {
