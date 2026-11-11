@@ -1,6 +1,10 @@
 .scroll-morph {
   position: relative;
   isolation: isolate;
-  height: 600vh;
+  height: 1200vh;
   background: #000;
+}
+
+.scroll-morph .particle-scene {
+  opacity: 0.8;
 }
