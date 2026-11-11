@@ -1,0 +1,69 @@
+---
+import { ColorParticleScene } from '@/features/color-particles/color-particle-scene';
+import { baseUrl } from '@/shared/base-url';
+import '@/features/color-particles/color-particles.css';
+import '@/shared/particle-scene.css';
+
+const homeUrl = baseUrl('/');
+const modelCopy = [
+  {
+    index: '01 / 05',
+    title: 'Ideas are meant to take off.',
+    description: 'One rocket, two particle groups. Each part keeps its own color.'
+  },
+  {
+    index: '02 / 05',
+    title: 'Connections in orbit.',
+    description: 'The structure transforms while its parts stay distinct.'
+  },
+  {
+    index: '03 / 05',
+    title: 'Every shape finds its orbit.',
+    description: 'A core and a ring move through the morph together.'
+  },
+  {
+    index: '04 / 05',
+    title: 'One spark changes everything.',
+    description: 'Forms fold into one another without losing their character.'
+  },
+  {
+    index: '05 / 05',
+    title: 'Details matter, too.',
+    description: 'Two color groups. One system in motion.'
+  }
+];
+---
+
+<main class='color-particles'>
+  <ColorParticleScene client:only='react' />
+
+  <header class='color-particles__header'>
+    <a class='color-particles__brand' href={homeUrl} aria-label='ModernWeb, back to home'>
+      MODERN<span>WEB</span>
+    </a>
+    <a class='color-particles__back' href={homeUrl}>Back to studio <span aria-hidden='true'>↗</span></a>
+  </header>
+
+  <div class='color-particles__story'>
+    {
+      modelCopy.map((model, index) => (
+        <section
+          class='color-particles__chapter'
+          aria-label={`Model ${model.index}`}
+          data-model={index}
+        >
+          <div class='color-particles__copy'>
+            <p class='color-particles__index'>{model.index}</p>
+            {index === 0 ? <h1>{model.title}</h1> : <h2>{model.title}</h2>}
+            <p class='color-particles__description'>{model.description}</p>
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <aside class='color-particles__key' aria-label='Particle groups'>
+    <span><i class='color-particles__swatch color-particles__swatch--core'></i>Structure</span>
+    <span><i class='color-particles__swatch color-particles__swatch--detail'></i>Details</span>
+  </aside>
+</main>
