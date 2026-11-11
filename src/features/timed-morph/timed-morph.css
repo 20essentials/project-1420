@@ -1,0 +1,223 @@
+.timed-morph {
+  --timed-ink: #f0f0e9;
+  --timed-muted: #a4a59e;
+  --timed-line: rgba(240, 240, 233, 0.16);
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #080909;
+  color: var(--timed-ink);
+}
+
+.timed-morph__scene {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  opacity: 0.94;
+  pointer-events: none;
+}
+
+.timed-morph__scene canvas {
+  display: block;
+}
+
+.timed-morph__header,
+.timed-morph__intro,
+.timed-morph__footer {
+  z-index: 1;
+}
+
+.timed-morph__header,
+.timed-morph__footer {
+  position: absolute;
+  right: max(4.5vw, calc((100vw - 1440px) / 2));
+  left: max(4.5vw, calc((100vw - 1440px) / 2));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.timed-morph__header {
+  top: 0;
+  min-height: 84px;
+  border-bottom: 1px solid var(--timed-line);
+}
+
+.timed-morph__brand {
+  font-size: 0.94rem;
+  font-weight: 750;
+  letter-spacing: -0.07em;
+}
+
+.timed-morph__brand span {
+  color: #d3ff4a;
+}
+
+.timed-morph__back {
+  color: var(--timed-muted);
+  font-size: 0.78rem;
+  transition: color 180ms ease;
+}
+
+.timed-morph__back:hover {
+  color: var(--timed-ink);
+}
+
+.timed-morph__intro {
+  position: absolute;
+  z-index: 1;
+  top: 24%;
+  left: max(9vw, calc((100vw - 1260px) / 2));
+  max-width: min(36vw, 430px);
+  text-shadow: 0 2px 32px #080909;
+}
+
+.timed-morph__intro h1 {
+  margin: 0;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: clamp(3.4rem, 7vw, 6rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.timed-morph__intro > p {
+  max-width: 30ch;
+  margin: 22px 0 0;
+  color: var(--timed-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.timed-morph__footer {
+  bottom: 0;
+  min-height: 92px;
+  border-top: 1px solid var(--timed-line);
+}
+
+.timed-morph__active {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: 1.35rem;
+}
+
+.timed-morph__active > span,
+.timed-morph__sequence li > span {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+}
+
+.timed-morph__sequence {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2vw, 28px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timed-morph__sequence li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--timed-muted);
+  font-size: 0.72rem;
+  transition: color 200ms ease;
+}
+
+.timed-morph__sequence li > span {
+  width: 7px;
+  height: 7px;
+  background: var(--model-color);
+  opacity: 0.58;
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease;
+}
+
+.timed-morph__sequence li[aria-current='step'] {
+  color: var(--timed-ink);
+}
+
+.timed-morph__sequence li[aria-current='step'] > span {
+  opacity: 1;
+  transform: scale(1.25);
+}
+
+.timed-morph a:focus-visible {
+  outline: 2px solid #d3ff4a;
+  outline-offset: 5px;
+}
+
+@media (max-width: 720px) {
+  .timed-morph__header,
+  .timed-morph__footer {
+    right: 6vw;
+    left: 6vw;
+  }
+
+  .timed-morph__header {
+    min-height: 72px;
+  }
+
+  .timed-morph__intro {
+    top: 19%;
+    right: 8vw;
+    left: 8vw;
+    max-width: 340px;
+  }
+
+  .timed-morph__intro h1 {
+    font-size: clamp(3.4rem, 14vw, 5rem);
+  }
+
+  .timed-morph__footer {
+    min-height: 120px;
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .timed-morph__active {
+    font-size: 1.15rem;
+  }
+
+  .timed-morph__sequence {
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .timed-morph__sequence li {
+    gap: 5px;
+    font-size: 0.63rem;
+  }
+
+  .timed-morph__sequence li > span {
+    width: 6px;
+    height: 6px;
+  }
+}
+
+@media (max-width: 360px) {
+  .timed-morph__sequence li {
+    font-size: 0.56rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timed-morph__back,
+  .timed-morph__sequence li,
+  .timed-morph__sequence li > span {
+    transition: none;
+  }
+}

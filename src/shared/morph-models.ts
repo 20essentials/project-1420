@@ -20,7 +20,7 @@ const createPetalTorus = () =>
     48
   );
 
-export const createScrollMorphModels = () => {
+export const createMorphModels = () => {
   const geometries = [
     new THREE.SphereGeometry(0.9, 64, 48),
     new THREE.TorusGeometry(0.62, 0.26, 48, 112),

@@ -2,7 +2,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { R3FPointsFX, type R3FPointsFXRefType } from 'r3f-points-fx';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
-import { createScrollMorphModels } from '@/features/scroll-morph/scroll-morph-models';
+import { createMorphModels } from '@/shared/morph-models';
 
 const particleColor = new THREE.Color('#ffffff');
 const cursorVertexModifier = `
@@ -68,7 +68,7 @@ const ScrollMorphParticles = () => {
     () => ({ uPointer: new THREE.Vector2(), uPointerStrength: 0 }),
     []
   );
-  const models = useMemo(createScrollMorphModels, []);
+  const models = useMemo(createMorphModels, []);
   const { size, camera, raycaster } = useThree();
   const isMobile = size.width < 640;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
