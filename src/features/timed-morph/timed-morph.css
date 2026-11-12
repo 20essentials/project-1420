@@ -188,7 +188,7 @@
   }
 
   .timed-morph__footer {
-    min-height: 120px;
+    min-height: 148px;
     align-items: flex-start;
     flex-direction: column;
     justify-content: center;
@@ -200,14 +200,16 @@
   }
 
   .timed-morph__sequence {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     width: 100%;
-    justify-content: space-between;
-    gap: 4px;
+    gap: 8px 12px;
   }
 
   .timed-morph__sequence li {
     gap: 5px;
     font-size: 0.63rem;
+    white-space: nowrap;
   }
 
   .timed-morph__sequence li > span {

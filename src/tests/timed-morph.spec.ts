@@ -14,8 +14,21 @@ test('timed morph page advances through its colored models', async ({ page }) =>
     'Sphere'
   );
 
+  await expect(page.locator('.timed-morph__sequence li')).toHaveText([
+    'Sphere',
+    'Torus',
+    'Crystal',
+    'Bloom',
+    'Cone',
+    'Cylinder',
+    'Knot',
+    'Heart',
+    'Star'
+  ]);
+  await page.waitForTimeout(6200);
+  await expect(page.locator('.timed-morph__active')).toHaveText('Sphere');
   await expect(page.locator('.timed-morph__active')).toHaveText('Torus', {
-    timeout: 7000
+    timeout: 5000
   });
   await expect(page.locator('.timed-morph__sequence li[aria-current="step"]')).toHaveText(
     'Torus'

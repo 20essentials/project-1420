@@ -20,6 +20,54 @@ const createPetalTorus = () =>
     48
   );
 
+const createHeart = () => {
+  const shape = new THREE.Shape();
+  shape.moveTo(0, 0.28);
+  shape.bezierCurveTo(0.12, 0.48, 0.42, 0.78, 0.72, 0.62);
+  shape.bezierCurveTo(1.13, 0.42, 1.02, -0.05, 0, -0.85);
+  shape.bezierCurveTo(-1.02, -0.05, -1.13, 0.42, -0.72, 0.62);
+  shape.bezierCurveTo(-0.42, 0.78, -0.12, 0.48, 0, 0.28);
+
+  return new THREE.ExtrudeGeometry(shape, {
+    bevelEnabled: true,
+    bevelSegments: 4,
+    bevelSize: 0.06,
+    bevelThickness: 0.07,
+    curveSegments: 24,
+    depth: 0.18,
+    steps: 1
+  });
+};
+
+const createStar = () => {
+  const shape = new THREE.Shape();
+
+  for (let point = 0; point < 10; point += 1) {
+    const angle = point * Math.PI / 5 - Math.PI / 2;
+    const radius = point % 2 === 0 ? 0.9 : 0.4;
+    const x = Math.cos(angle) * radius;
+    const y = Math.sin(angle) * radius;
+
+    if (point === 0) {
+      shape.moveTo(x, y);
+    } else {
+      shape.lineTo(x, y);
+    }
+  }
+
+  shape.closePath();
+
+  return new THREE.ExtrudeGeometry(shape, {
+    bevelEnabled: true,
+    bevelSegments: 4,
+    bevelSize: 0.06,
+    bevelThickness: 0.07,
+    curveSegments: 12,
+    depth: 0.16,
+    steps: 1
+  });
+};
+
 const sculptSurface = (
   geometry: THREE.BufferGeometry,
   frequency: number,
@@ -54,7 +102,10 @@ export const createMorphModels = () => {
     sculptSurface(new THREE.IcosahedronGeometry(0.92, 3), 7, 0.045, 3.2),
     createPetalTorus(),
     sculptSurface(new THREE.ConeGeometry(0.82, 1.5, 96, 48), 9, 0.07, 3.6),
-    sculptSurface(new THREE.CylinderGeometry(0.68, 0.68, 1.35, 96, 48, true), 10, 0.065, 4.2)
+    sculptSurface(new THREE.CylinderGeometry(0.68, 0.68, 1.35, 96, 48, true), 10, 0.065, 4.2),
+    new THREE.TorusKnotGeometry(0.56, 0.17, 256, 32, 2, 3),
+    createHeart(),
+    createStar()
   ];
   const material = new THREE.MeshBasicMaterial();
 

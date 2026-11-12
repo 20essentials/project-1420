@@ -6,41 +6,12 @@ import * as THREE from 'three';
 import { timedMorphModels } from '@/features/timed-morph/timed-morph-models';
 import { createMorphModels } from '@/shared/morph-models';
 
-const cycleDuration = 5;
+const rotationDuration = 6;
+const morphDuration = 2.4;
+const cycleDuration = rotationDuration + morphDuration;
 const particleColor = new THREE.Color();
 const modelColors = timedMorphModels.map(model => new THREE.Color(model.color));
 const particleFragmentModifier = `
-vec3 rgbToHsv(vec3 color) {
-  vec4 weights = vec4(0.0, -1.0 / 3.0, 2.0 / 3.0, -1.0);
-  vec4 first = mix(
-    vec4(color.bg, weights.wz),
-    vec4(color.gb, weights.xy),
-    step(color.b, color.g)
-  );
-  vec4 second = mix(
-    vec4(first.xyw, color.r),
-    vec4(color.r, first.yzx),
-    step(first.x, color.r)
-  );
-  float chroma = second.x - min(second.w, second.y);
-
-  return vec3(
-    abs(second.z + (second.w - second.y) / (6.0 * chroma + 0.000001)),
-    chroma / (second.x + 0.000001),
-    second.x
-  );
-}
-
-vec3 hsvToRgb(vec3 hsv) {
-  vec3 rgb = clamp(
-    abs(mod(hsv.x * 6.0 + vec3(0.0, 4.0, 2.0), vec3(6.0)) - vec3(3.0)) - vec3(1.0),
-    vec3(0.0),
-    vec3(1.0)
-  );
-
-  return hsv.z * mix(vec3(1.0), rgb * rgb * (vec3(3.0) - 2.0 * rgb), hsv.y);
-}
-
 vec4 modifier(int index) {
   float radius = length(gl_PointCoord - vec2(0.5));
   float pointAlpha = 1.0 - smoothstep(0.22, 0.5, radius);
@@ -49,22 +20,8 @@ vec4 modifier(int index) {
   float localDepth = dot(normalize(vPosition), lightDirection) * 0.5 + 0.5;
   float cameraDepth = clamp((1.0 - gl_FragCoord.z) * 4.0, 0.0, 1.0);
   float depth = clamp(localDepth * 0.82 + cameraDepth * 0.18, 0.0, 1.0);
-  float angle = atan(vPosition.y, vPosition.x) / 6.28318530718 + 0.5;
-  vec3 baseColor = rgbToHsv(uColor);
-  float hue = fract(
-    baseColor.x +
-    (angle - 0.5) * 0.22 +
-    (depth - 0.5) * 0.12 +
-    sin(float(index) * 0.07) * 0.025 +
-    uTime * 0.003
-  );
-  vec3 color = hsvToRgb(vec3(
-    hue,
-    clamp(baseColor.y * (0.78 + depth * 0.2), 0.65, 1.0),
-    clamp(baseColor.z * (0.8 + depth * 0.2), 0.0, 1.0)
-  ));
-  float highlight = pow(facing, 6.0) * 0.4;
-  color = color * (0.76 + depth * 0.42) + vec3(highlight);
+  float lighting = 0.76 + depth * 0.42 + pow(facing, 6.0) * 0.4;
+  vec3 color = uColor * lighting;
 
   return vec4(color, uAlpha * pointAlpha * (0.78 + depth * 0.22));
 }
@@ -99,7 +56,12 @@ const TimedMorphParticles = ({
     const modelIndex = cycleIndex % models.length;
     const nextModelIndex = (modelIndex + 1) % models.length;
     const cycleProgress = elapsedTime % cycleDuration;
-    const transitionProgress = cycleProgress / cycleDuration;
+    const turnProgress = Math.min(cycleProgress / rotationDuration, 1);
+    const transitionProgress = THREE.MathUtils.clamp(
+      (cycleProgress - rotationDuration) / morphDuration,
+      0,
+      1
+    );
     const easedProgress = transitionProgress ** 2 * (3 - 2 * transitionProgress);
     const focusProgress = Math.sin(Math.PI * transitionProgress) ** 2;
 
@@ -120,9 +82,9 @@ const TimedMorphParticles = ({
       groupRef.current.position.y = Math.sin(elapsedTime * 0.32) * 0.07;
       groupRef.current.position.z = focusProgress * 0.12;
       groupRef.current.rotation.set(
-        0.12 + Math.sin(elapsedTime * 0.18) * 0.06,
-        elapsedTime * 0.16,
-        Math.cos(elapsedTime * 0.14) * 0.06
+        0.12,
+        cycleIndex * Math.PI * 2 + turnProgress * Math.PI * 2,
+        0.06
       );
       groupRef.current.scale.setScalar(
         (isMobile ? 0.76 : 1.06) * (1 + focusProgress * 0.08)
@@ -143,7 +105,7 @@ const TimedMorphParticles = ({
         modelA={0}
         modelB={1}
         pointsCount={isMobile ? 8000 : 24000}
-        pointSize={0.075}
+        pointSize={0.09}
         baseColor={particleColor}
         alpha={immersive ? 1 : 0.9}
         sizeAttenutation
@@ -217,7 +179,7 @@ export const TimedMorphParticleScene = ({
             <p>
               {reducedMotion
                 ? 'Motion is paused by your system preference.'
-                : 'Six shapes change every five seconds.'}
+                : 'Each shape completes a full turn before the next morph.'}
             </p>
           </section>
 
