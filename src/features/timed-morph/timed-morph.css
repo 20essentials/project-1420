@@ -23,6 +23,14 @@
   display: block;
 }
 
+.timed-morph--immersive {
+  background: #000;
+}
+
+.timed-morph--immersive .timed-morph__scene {
+  opacity: 1;
+}
+
 .timed-morph__header,
 .timed-morph__intro,
 .timed-morph__footer {

@@ -1,0 +1,12 @@
+---
+import Layout from '@/app/layout.astro';
+import { TimedMorphParticleScene } from '@/features/timed-morph/timed-morph-particle-scene';
+import { baseUrl } from '@/shared/base-url';
+import '@/features/timed-morph/timed-morph.css';
+
+const homeUrl = baseUrl('/');
+---
+
+<Layout>
+  <TimedMorphParticleScene client:only='react' homeUrl={homeUrl} immersive />
+</Layout>
