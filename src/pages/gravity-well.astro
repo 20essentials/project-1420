@@ -1,0 +1,9 @@
+---
+import Layout from '@/app/layout.astro';
+import { GravityWellScene } from '@/features/gravity-well/gravity-well-scene';
+import { baseUrl } from '@/shared/base-url';
+---
+
+<Layout>
+  <GravityWellScene client:only='react' homeUrl={baseUrl('/').toString()} />
+</Layout>
