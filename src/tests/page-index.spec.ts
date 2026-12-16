@@ -32,15 +32,15 @@ test('mobile page directory links to other pages', async ({ page }) => {
   expect(documentHeight).toBeGreaterThan(viewportHeight);
 });
 
-test('mobile menu uses English accessible labels', async ({ page }) => {
+test('mobile catalog stacks the cards in one column', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
 
-  const openMenu = page.getByRole('button', { name: 'Open menu' });
-  await openMenu.click();
+  const pageIndex = page.getByRole('navigation', { name: 'Site pages' });
+  const columnCount = await pageIndex.evaluate(
+    (element) => getComputedStyle(element).gridTemplateColumns.split(' ').length
+  );
 
-  const closeMenu = page.getByRole('button', { name: 'Close menu' });
-  await expect(closeMenu).toHaveAttribute('aria-expanded', 'true');
-  await closeMenu.click();
-  await expect(openMenu).toHaveAttribute('aria-expanded', 'false');
+  expect(columnCount).toBe(1);
+  await expect(pageIndex.getByRole('link', { name: 'Color Particles', exact: true })).toBeVisible();
 });

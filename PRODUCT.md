@@ -20,7 +20,7 @@ The site is built with Astro, React, and Three.js. This showcase extends the exi
 
 ## Brand Commitments
 
-The site uses the ModernWeb identity and English-language content.
+The site is a neutral index of independent experiments in English. ModernWeb is the title of one project in that index, not the site identity.
 
 ## Evidence on Hand
 

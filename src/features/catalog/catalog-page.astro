@@ -1,0 +1,75 @@
+---
+import Layout from '@/app/layout.astro';
+import { baseUrl } from '@/shared/base-url';
+import { catalogEntries } from '@/features/catalog/catalog-data';
+import '@/features/catalog/catalog.css';
+---
+
+<Layout title='Index — Selected experiments'>
+  <main class='catalog' id='top'>
+    <header class='catalog__header'>
+      <div class='catalog__topbar'>
+        <span class='catalog__wordmark'>Selected work</span>
+        <a href='#work'>View the index</a>
+      </div>
+      <div class='catalog__intro'>
+        <div class='catalog__status'>
+          <span class='catalog__status-dot' aria-hidden='true'></span>
+          {catalogEntries.length} builds · 2026
+        </div>
+        <h1>Interactive <em>experiments.</em></h1>
+        <p class='catalog__summary'>
+          A working index of studies in motion, light and geometry. Open any one to explore it.
+        </p>
+      </div>
+    </header>
+
+    <nav class='catalog__grid' id='work' aria-label='Site pages'>
+      {
+        catalogEntries.map((entry) => (
+          <a
+            class='spotlight-card'
+            href={baseUrl(`/${entry.slug}`).toString()}
+            aria-label={entry.title}
+          >
+            <div class='spotlight-card__media'>
+              <img
+                src={baseUrl(`/assets/${entry.slug}/cover-desktop.avif`).toString()}
+                alt={`${entry.title} preview`}
+                loading='lazy'
+                width='1600'
+                height='900'
+              />
+            </div>
+            <div class='spotlight-card__body'>
+              <h2>{entry.title}</h2>
+              <span>{entry.category}</span>
+              <p>{entry.description}</p>
+            </div>
+          </a>
+        ))
+      }
+    </nav>
+
+    <footer class='catalog__footer'>
+      <span>© 2026 · Selected experiments</span>
+      <a href='#top'>Back to top</a>
+      <span>Built for motion</span>
+    </footer>
+  </main>
+</Layout>
+
+<script>
+  const grid = document.querySelector<HTMLElement>('.catalog__grid');
+
+  const updateSpotlight = (event: PointerEvent) => {
+    const card = (event.target as HTMLElement).closest<HTMLElement>('.spotlight-card');
+    if (!card) return;
+
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--x', `${event.clientX - rect.left}px`);
+    card.style.setProperty('--y', `${event.clientY - rect.top}px`);
+  };
+
+  grid?.addEventListener('pointermove', updateSpotlight, { passive: true });
+</script>
