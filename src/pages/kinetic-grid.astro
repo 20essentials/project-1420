@@ -1,0 +1,9 @@
+---
+import Layout from '@/app/layout.astro';
+import { KineticGridScene } from '@/features/kinetic-grid/kinetic-grid-scene';
+import { baseUrl } from '@/shared/base-url';
+---
+
+<Layout>
+  <KineticGridScene client:only='react' homeUrl={baseUrl('/').toString()} />
+</Layout>
