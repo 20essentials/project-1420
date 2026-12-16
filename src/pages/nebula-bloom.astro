@@ -1,0 +1,9 @@
+---
+import Layout from '@/app/layout.astro';
+import { NebulaBloomScene } from '@/features/nebula-bloom/nebula-bloom-scene';
+import { baseUrl } from '@/shared/base-url';
+---
+
+<Layout>
+  <NebulaBloomScene client:only='react' homeUrl={baseUrl('/').toString()} />
+</Layout>
